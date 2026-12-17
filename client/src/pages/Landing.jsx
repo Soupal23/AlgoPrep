@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { resolveFileUrl } from '../utils/fileUrl';
 import { Logo } from '../components/Logo';
@@ -16,10 +16,17 @@ import {
 export const Landing = () => {
   const { user, login, signup } = useAuth();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   // Auth panel state
-  const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
-  const [loginRole, setLoginRole] = useState('student'); // 'student' | 'admin'
+  const [authMode, setAuthMode] = useState(
+    searchParams.get('mode') === 'register' ? 'register' : 'login'
+  ); // 'login' | 'register'
+
+  useEffect(() => {
+    setAuthMode(searchParams.get('mode') === 'register' ? 'register' : 'login');
+    setError('');
+  }, [searchParams]);
 
   // Form states
   const [loginEmail, setLoginEmail] = useState('');
@@ -43,7 +50,7 @@ export const Landing = () => {
       if (loggedUser.role === 'admin') {
         navigate('/admin');
       } else {
-        navigate('/dashboard');
+        navigate('/workspaces');
       }
     } catch (err) {
       setError(err.message || 'Invalid email or password');
@@ -59,7 +66,7 @@ export const Landing = () => {
 
     try {
       await signup(regName, regEmail, regPassword);
-      navigate('/dashboard');
+      navigate('/workspaces');
     } catch (err) {
       setError(err.message || 'Registration failed');
     } finally {
@@ -73,11 +80,11 @@ export const Landing = () => {
 
     try {
       await login('student@algoprep.com', 'password123');
-      navigate('/dashboard');
+      navigate('/workspaces');
     } catch (err) {
       try {
         await signup('Alex Student', 'student@algoprep.com', 'password123');
-        navigate('/dashboard');
+        navigate('/workspaces');
       } catch (signupErr) {
         setError('Demo student login failed. Please register or sign in with your credentials.');
       }
@@ -118,7 +125,7 @@ export const Landing = () => {
               </div>
 
               <Link
-                to={user?.role === 'admin' ? '/admin' : '/dashboard'}
+                to={user?.role === 'admin' ? '/admin' : '/workspaces'}
                 className="w-full py-2.5 rounded-full font-semibold bg-amber-500 hover:bg-amber-400 text-black shadow-[0_0_15px_rgba(245,158,11,0.25)] transition-all flex items-center justify-center gap-2 text-xs"
               >
                 <span>Go to Workspace</span>
@@ -132,7 +139,7 @@ export const Landing = () => {
               <div className="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-[#18181b] border border-zinc-700">
                 <button
                   type="button"
-                  onClick={() => { setAuthMode('login'); setError(''); }}
+                  onClick={() => { setAuthMode('login'); setSearchParams({}); setError(''); }}
                   className={`py-1.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-2 ${
                     authMode === 'login'
                       ? 'bg-amber-500 text-black font-semibold shadow-[0_0_15px_rgba(245,158,11,0.25)]'
@@ -145,7 +152,7 @@ export const Landing = () => {
 
                 <button
                   type="button"
-                  onClick={() => { setAuthMode('register'); setError(''); }}
+                  onClick={() => { setAuthMode('register'); setSearchParams({ mode: 'register' }); setError(''); }}
                   className={`py-1.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-2 ${
                     authMode === 'register'
                       ? 'bg-amber-500 text-black font-semibold shadow-[0_0_15px_rgba(245,158,11,0.25)]'
@@ -167,34 +174,6 @@ export const Landing = () => {
               {/* SIGN IN FORM */}
               {authMode === 'login' && (
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
-                  {/* Role Selector */}
-                  <div className="space-y-1.5">
-                    <div className="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-[#18181b] border border-zinc-700">
-                      <button
-                        type="button"
-                        onClick={() => setLoginRole('student')}
-                        className={`py-1.5 rounded-full text-xs font-semibold font-mono transition-all ${
-                          loginRole === 'student'
-                            ? 'bg-white text-black shadow-sm'
-                            : 'text-zinc-400 hover:text-white'
-                        }`}
-                      >
-                        Student
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setLoginRole('admin')}
-                        className={`py-1.5 rounded-full text-xs font-semibold font-mono transition-all ${
-                          loginRole === 'admin'
-                            ? 'bg-white text-black shadow-sm'
-                            : 'text-zinc-400 hover:text-white'
-                        }`}
-                      >
-                        Admin
-                      </button>
-                    </div>
-                  </div>
-
                   {/* Email Input */}
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
@@ -207,7 +186,7 @@ export const Landing = () => {
                         required
                         value={loginEmail}
                         onChange={(e) => setLoginEmail(e.target.value)}
-                        placeholder={loginRole === 'admin' ? 'admin@algoprep.com' : 'student@algoprep.com'}
+                        placeholder="student@algoprep.com"
                         className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#18181b] border border-zinc-700 text-white text-xs focus:outline-none focus:border-zinc-500 transition-colors"
                       />
                     </div>
@@ -237,23 +216,21 @@ export const Landing = () => {
                     disabled={loading}
                     className="w-full py-2.5 rounded-full font-semibold bg-amber-500 hover:bg-amber-400 text-black shadow-[0_0_15px_rgba(245,158,11,0.25)] transition-all flex items-center justify-center gap-2 text-xs cursor-pointer"
                   >
-                    {loading ? 'Signing in...' : `Sign In to ${loginRole === 'admin' ? 'Admin Panel' : 'Workspace'}`}
+                    {loading ? 'Signing in...' : 'Sign In to Workspace'}
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
                   {/* Demo Login CTA */}
-                  {loginRole === 'student' && (
-                    <div className="pt-2 border-t border-zinc-700">
-                      <button
-                        type="button"
-                        onClick={handleDemoLogin}
-                        disabled={loading}
-                        className="w-full py-2 rounded-full text-xs font-mono text-zinc-300 bg-[#18181b] border border-zinc-700 hover:bg-[#27272a] transition-colors cursor-pointer"
-                      >
-                        Demo Student Login
-                      </button>
-                    </div>
-                  )}
+                  <div className="pt-2 border-t border-zinc-700">
+                    <button
+                      type="button"
+                      onClick={handleDemoLogin}
+                      disabled={loading}
+                      className="w-full py-2 rounded-full text-xs font-mono text-zinc-300 bg-[#18181b] border border-zinc-700 hover:bg-[#27272a] transition-colors cursor-pointer"
+                    >
+                      Demo Student Login
+                    </button>
+                  </div>
                 </form>
               )}
 

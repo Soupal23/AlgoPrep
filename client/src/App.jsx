@@ -7,12 +7,9 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 // Core Pages
 import { Landing } from './pages/Landing';
 import { Dashboard } from './pages/Dashboard';
-import { Login } from './pages/Login';
-import { Register } from './pages/Register';
 import { TestTaking } from './pages/TestTaking';
 import { Results } from './pages/Results';
 import { Profile } from './pages/Profile';
-import { SyllabusAI } from './pages/SyllabusAI';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { Workspaces } from './pages/Workspaces';
 import { WorkspaceDetail } from './pages/WorkspaceDetail';
@@ -23,15 +20,6 @@ const ProtectedRoute = ({ children }) => {
   const { isAuthenticated } = useAuth();
   if (!isAuthenticated) {
     return <Navigate to="/" replace />;
-  }
-  return <>{children}</>;
-};
-
-const GuestRoute = ({ children }) => {
-  const { user, isAuthenticated } = useAuth();
-  if (isAuthenticated && user) {
-    if (user.role === 'admin') return <Navigate to="/admin" replace />;
-    return <Navigate to="/dashboard" replace />;
   }
   return <>{children}</>;
 };
@@ -49,8 +37,8 @@ export const AppContent = () => {
         <ErrorBoundary>
           <Routes>
           <Route path="/" element={<Landing />} />
-          <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
-          <Route path="/register" element={<GuestRoute><Register /></GuestRoute>} />
+          <Route path="/login" element={<Navigate to="/" replace />} />
+          <Route path="/register" element={<Navigate to="/?mode=register" replace />} />
 
           {/* Student / Core Routes */}
           <Route
@@ -122,14 +110,6 @@ export const AppContent = () => {
             element={
               <ProtectedRoute>
                 <Profile />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/ai-generate"
-            element={
-              <ProtectedRoute>
-                <SyllabusAI />
               </ProtectedRoute>
             }
           />

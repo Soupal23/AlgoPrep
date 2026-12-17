@@ -9,17 +9,6 @@
   }
 }
 
-/* LeetCode Studio Dark Panels with Crisp Visible Borders */
-.glass-panel {
-  background: #121215;
-  border: 1px solid #3f3f46;
-}
-
-.glass-card {
-  background: #121215;
-  border: 1px solid #3f3f46;
-}
-
 /* Custom Scrollbars - Minimalist Charcoal */
 ::-webkit-scrollbar {
   width: 6px;
@@ -50,13 +39,6 @@
     color: #09090b !important;
   }
 
-  .glass-panel, .glass-card {
-    background: #ffffff !important;
-    border: 1px solid #e4e4e7 !important;
-    box-shadow: none !important;
-    color: #09090b !important;
-  }
-
   h1, h2, h3, h4, p, span, div {
     color: #09090b !important;
   }
@@ -65,7 +47,7 @@
     color: #18181b !important;
   }
 
-  .bg-\[\#161b22\], .bg-\[\#21262d\], .bg-\[\#121215\], .bg-\[\#18181b\] {
+  .bg-\[\#121215\], .bg-\[\#18181b\] {
     background: #ffffff !important;
     border-color: #e4e4e7 !important;
   }

@@ -45,9 +45,6 @@ export const Navbar = () => {
         <Link to="/dashboard" className={navLinkClass('/dashboard')}>
           Practice Tests
         </Link>
-        <Link to="/ai-generate" className={navLinkClass('/ai-generate')}>
-          Quick Quiz
-        </Link>
         {isAdmin && (
           <Link to="/admin" className={navLinkClass('/admin')}>
             Admin Users
@@ -125,13 +122,13 @@ export const Navbar = () => {
           ) : (
             <div className="flex items-center gap-2">
               <Link
-                to="/login"
+                to="/"
                 className="text-xs font-medium text-zinc-400 hover:text-white px-3 py-1.5 rounded-md transition-colors"
               >
                 Sign In
               </Link>
               <Link
-                to="/register"
+                to="/?mode=register"
                 className="text-xs font-semibold text-black px-4 py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 transition-colors shadow-[0_0_15px_rgba(245,158,11,0.25)]"
               >
                 Get Started
@@ -161,15 +158,6 @@ export const Navbar = () => {
             }`}
           >
             Practice Tests
-          </Link>
-          <Link
-            to="/ai-generate"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block px-3 py-2 rounded-md text-xs font-medium ${
-              isActive('/ai-generate') ? 'bg-zinc-900 text-[#ffa116] border-l-2 border-[#ffa116] font-semibold' : 'text-zinc-400 hover:text-white'
-            }`}
-          >
-            Quick Quiz
           </Link>
           <Link
             to="/profile"

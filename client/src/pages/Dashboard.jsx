@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
-import { Clock, HelpCircle, Award, Sparkles, Play, Shield, Cpu, Network, Database, Code, BookOpen, CheckCircle2, RotateCcw, Layers, UserCheck } from 'lucide-react';
+import { Award, Sparkles, Play, Shield, CheckCircle2, RotateCcw, Layers } from 'lucide-react';
 
 const FILTERS = [
   { id: 'All', label: 'All Tests', icon: Layers },
@@ -72,39 +72,6 @@ export const Dashboard = () => {
     if (filterId === 'AI Tests') return tests.filter((t) => t.kind === 'quick' || Boolean(t.isAIGenerated)).length;
     if (filterId === 'Attempted Tests') return attempts.length;
     return tests.length;
-  };
-
-  const getTopicIcon = (topic) => {
-    switch (topic) {
-      case 'Operating Systems': return <Cpu className="w-5 h-5 text-zinc-400" />;
-      case 'Computer Networks': return <Network className="w-5 h-5 text-zinc-400" />;
-      case 'DBMS': return <Database className="w-5 h-5 text-zinc-400" />;
-      case 'Data Structures & Algorithms': return <Code className="w-5 h-5 text-zinc-400" />;
-      case 'Object-Oriented Programming': return <BookOpen className="w-5 h-5 text-zinc-400" />;
-      default: return <Sparkles className="w-5 h-5 text-zinc-400" />;
-    }
-  };
-
-  const getTestTypeInfo = (test) => {
-    if (test.isAIGenerated) {
-      return {
-        label: 'AI Test',
-        icon: Sparkles,
-        colorClass: 'bg-[#18181b] border-[#27272a] text-zinc-300'
-      };
-    }
-    if (test.teacherId) {
-      return {
-        label: 'Teacher Test',
-        icon: UserCheck,
-        colorClass: 'bg-[#18181b] border-[#27272a] text-zinc-300'
-      };
-    }
-    return {
-      label: 'Platform Test',
-      icon: Shield,
-      colorClass: 'bg-[#18181b] border-[#27272a] text-zinc-300'
-    };
   };
 
   return (

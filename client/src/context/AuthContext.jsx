@@ -12,8 +12,8 @@ export const AuthProvider = ({ children }) => {
     return u;
   };
 
-  const signup = async (name, email, pass, role) => {
-    const u = await api.signup(name, email, pass, role);
+  const signup = async (name, email, pass) => {
+    const u = await api.signup(name, email, pass);
     setUser(u);
     return u;
   };

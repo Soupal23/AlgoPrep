@@ -4,7 +4,6 @@ import { api } from '../services/api';
 import {
   Award,
   Clock,
-  Sparkles,
   HelpCircle,
   Check,
   X,
@@ -18,7 +17,6 @@ import {
   Loader2,
   Compass
 } from 'lucide-react';
-import { RevisionPlanPanel } from '../components/revision/RevisionPlanPanel';
 
 export const Results = () => {
   const { id } = useParams();
@@ -32,17 +30,13 @@ export const Results = () => {
   const [error, setError] = useState('');
 
   const [activeTab, setActiveTab] = useState(
-    searchParams.get('tab') === 'ai-plan'
-      ? 'ai-plan'
-      : searchParams.get('tab') === 'analysis'
-      ? 'analysis'
-      : 'review'
-  ); // 'review' | 'analysis' | 'ai-plan'
+    searchParams.get('tab') === 'analysis' ? 'analysis' : 'review'
+  ); // 'review' | 'analysis'
   const [questionFilter, setQuestionFilter] = useState('all'); // 'all' | 'correct' | 'incorrect' | 'unattempted'
 
   useEffect(() => {
     const tabParam = searchParams.get('tab');
-    if (tabParam === 'ai-plan' || tabParam === 'review' || tabParam === 'analysis') {
+    if (tabParam === 'review' || tabParam === 'analysis') {
       setActiveTab(tabParam);
     }
   }, [searchParams]);
@@ -86,17 +80,6 @@ export const Results = () => {
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     setSearchParams({ tab });
-  };
-
-  const handleJumpToQuestion = (order) => {
-    setActiveTab('review');
-    setQuestionFilter('all');
-    setTimeout(() => {
-      const el = document.getElementById(`q-${order}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }, 150);
   };
 
 
@@ -222,18 +205,6 @@ export const Results = () => {
         >
           <TrendingUp className="w-3.5 h-3.5" />
           <span>Mastery &amp; Analysis</span>
-        </button>
-
-        <button
-          onClick={() => handleTabChange('ai-plan')}
-          className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'ai-plan'
-              ? 'bg-amber-500 text-black font-semibold shadow-[0_0_15px_rgba(245,158,11,0.25)]'
-              : 'bg-[#18181b] border border-zinc-700 text-zinc-400 hover:text-white'
-          }`}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Revision Plan</span>
         </button>
       </div>
 
@@ -552,11 +523,6 @@ export const Results = () => {
             </div>
           )}
         </div>
-      )}
-
-      {/* TAB 3: AI Revision Plan */}
-      {activeTab === 'ai-plan' && (
-        <RevisionPlanPanel attemptId={id} onJumpToQuestion={handleJumpToQuestion} />
       )}
     </div>
   );

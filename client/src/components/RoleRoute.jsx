@@ -13,7 +13,7 @@ export const RoleRoute = ({ children, allowedRoles }) => {
 
   if (allowedRoles && !allowedRoles.includes(role)) {
     if (role === 'admin') return <Navigate to="/admin" replace />;
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/workspaces" replace />;
   }
 
   return <>{children}</>;
