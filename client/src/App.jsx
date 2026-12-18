@@ -10,6 +10,7 @@ import { Dashboard } from './pages/Dashboard';
 import { TestTaking } from './pages/TestTaking';
 import { Results } from './pages/Results';
 import { Profile } from './pages/Profile';
+import { SyllabusAI } from './pages/SyllabusAI';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { Workspaces } from './pages/Workspaces';
 import { WorkspaceDetail } from './pages/WorkspaceDetail';
@@ -110,6 +111,14 @@ export const AppContent = () => {
             element={
               <ProtectedRoute>
                 <Profile />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/ai-generate"
+            element={
+              <ProtectedRoute>
+                <SyllabusAI />
               </ProtectedRoute>
             }
           />

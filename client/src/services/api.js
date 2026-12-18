@@ -266,6 +266,14 @@ class ApiService {
     return this.request('/attempts/user/my-attempts');
   }
 
+  // AI Syllabus generator / Quick Quiz
+  async generateAITest(formData) {
+    return this.request('/ai/generate', {
+      method: 'POST',
+      body: formData
+    });
+  }
+
   // Workspaces API
   async getWorkspaces() {
     return this.request('/workspaces');
